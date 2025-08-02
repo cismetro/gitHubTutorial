@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostila: Configurações do GitHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'github-bg': '#0d1117',
+                        'github-border': '#30363d',
+                        'github-text': '#e6edf3',
+                        'github-muted': '#7d8590',
+                        'github-accent': '#238636',
+                        'github-blue': '#0969da',
+                        'github-orange': '#fd7e14',
+                        'github-red': '#da3633'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .github-gradient {
+            background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-github-bg text-gray-900 dark:text-github-text transition-colors duration-300">
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="bg-white dark:bg-github-bg border-b border-gray-200 dark:border-github-border sticky top-0 z-50">
+            <div class="max-w-6xl mx-auto px-4 py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-8 h-8 bg-github-accent rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">Apostila: Configurações do GitHub</h1>
+                        <p class="text-sm text-gray-600 dark:text-github-muted">Guia completo para entender todas as configurações do repositório</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-6xl mx-auto px-4 py-8 flex gap-8">
+            <!-- Sidebar -->
+            <aside class="w-64 flex-shrink-0 hidden lg:block">
+                <nav class="sticky top-24 space-y-2">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-github-border p-4">
+                        <h2 class="font-semibold mb-3 text-sm uppercase tracking-wide text-gray-500 dark:text-github-muted">Índice</h2>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#geral" class="nav-link block py-1 px-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Configurações Gerais</a></li>
+                            <li><a href="#funcionalidades" class="nav-link block py-1 px-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Funcionalidades</a></li>
+                            <li><a href="#pull-requests" class="nav-link block py-1 px-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Pull Requests</a></li>
+                            <li><a href="#arquivos" class="nav-link block py-1 px-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Arquivos</a></li>
+                            <li><a href="#pushes" class="nav-link block py-1 px-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Pushes</a></li>
+                            <li><a href="#zona-perigo" class="nav-link block py-1 px-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Zona de Perigo</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 space-y-12">
+                <!-- Introdução -->
+                <section class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-github-border p-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-github-blue rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold">Introdução</h2>
+                    </div>
+                    <div class="prose prose-gray dark:prose-invert max-w-none">
+                        <p class="text-lg leading-relaxed">Esta apostila tem como objetivo explicar todas as configurações disponíveis em um repositório do GitHub. Cada seção aborda funcionalidades específicas que ajudam a gerenciar, proteger e organizar seu projeto de forma eficiente.</p>
+                        <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mt-4">
+                            <p class="text-blue-800 dark:text-blue-200 mb-0"><strong>💡 Dica:</strong> As configurações do repositório são fundamentais para definir como sua equipe colabora e como o código é gerenciado.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Configurações Gerais -->
+                <section id="geral" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-github-border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-github-accent rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold">Configurações Gerais</h2>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Repository Name -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-github-accent rounded-full mr-2"></span>
+                                Nome do Repositório
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">O nome do repositório é o identificador principal do seu projeto no GitHub.</p>
+                            <div class="bg-gray-50 dark:bg-gray-900 rounded p-3">
+                                <p class="text-sm"><strong>Importante:</strong> Alterar o nome pode quebrar links e referências existentes.</p>
+                            </div>
+                        </div>
+
+                        <!-- Template Repository -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-github-blue rounded-full mr-2"></span>
+                                Repositório Template
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Permite que outros usuários criem novos repositórios usando a mesma estrutura de diretórios e arquivos.</p>
+                            <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded p-3">
+                                <p class="text-sm text-blue-800 dark:text-blue-200"><strong>Uso:</strong> Ideal para criar modelos reutilizáveis de projetos, como boilerplates ou estruturas padrão.</p>
+                            </div>
+                        </div>
+
+                        <!-- Require Contributors Sign-off -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-github-orange rounded-full mr-2"></span>
+                                Exigir Assinatura dos Colaboradores
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Requer que os colaboradores assinem seus commits feitos pela interface web do GitHub.</p>
+                            <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded p-3">
+                                <p class="text-sm text-orange-800 dark:text-orange-200"><strong>DCO:</strong> A assinatura afirma que o commit está em conformidade com o Developer Certificate of Origin.</p>
+                            </div>
+                        </div>
+
+                        <!-- Default Branch -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
+                                Branch Padrão
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">O branch considerado "base" do repositório, contra o qual todos os pull requests e commits são feitos automaticamente.</p>
+                            <div class="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded p-3">
+                                <p class="text-sm text-purple-800 dark:text-purple-200"><strong>Padrão:</strong> Geralmente "main" ou "master". Pode ser alterado conforme necessário.</p>
+                            </div>
+                        </div>
+
+                        <!-- Social Preview -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-pink-500 rounded-full mr-2"></span>
+                                Prévia Social
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Permite fazer upload de uma imagem para personalizar a prévia do repositório nas redes sociais.</p>
+                            <div class="bg-pink-50 dark:bg-pink-900/20 border border-pink-200 dark:border-pink-800 rounded p-3">
+                                <p class="text-sm text-pink-800 dark:text-pink-200"><strong>Dimensões:</strong> Mínimo 640×320px (1280×640px para melhor exibição).</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Funcionalidades -->
+                <section id="funcionalidades" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-github-border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-github-blue rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"></path>
+                                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2v1a1 1 0 102 0V3a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm2.5 6a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm2.45.4a2.5 2.5 0 00-4.9 0 .5.5 0 00.5.6h3.9a.5.5 0 00.5-.6z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold">Funcionalidades</h2>
+                    </div>
+
+                    <div class="grid gap-6 md:grid-cols-2">
+                        <!-- Wikis -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                                Wikis
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Hospeda documentação para o repositório.</p>
+                            <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded p-3">
+                                <p class="text-sm text-green-800 dark:text-green-200"><strong>Opção:</strong> Restringir edição apenas para colaboradores.</p>
+                            </div>
+                        </div>
+
+                        <!-- Issues -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                                Issues
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Integra rastreamento leve de tarefas no repositório.</p>
+                            <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded p-3">
+                                <p class="text-sm text-red-800 dark:text-red-200"><strong>Recursos:</strong> Labels, milestones e referências em commits.</p>
+                            </div>
+                        </div>
+
+                        <!-- Sponsorships -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
+                                Patrocínios
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Ajuda a comunidade a saber como apoiar financeiramente o repositório.</p>
+                            <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded p-3">
+                                <p class="text-sm text-yellow-800 dark:text-yellow-200"><strong>Opção:</strong> Exibir botão "Sponsor" com links para GitHub Sponsors.</p>
+                            </div>
+                        </div>
+
+                        <!-- Discussions -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>
+                                Discussões
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Espaço para a comunidade ter conversas e fazer perguntas sem abrir issues.</p>
+                            <div class="bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded p-3">
+                                <p class="text-sm text-indigo-800 dark:text-indigo-200"><strong>Benefício:</strong> Engaja a comunidade diretamente no repositório.</p>
+                            </div>
+                        </div>
+
+                        <!-- Projects -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-teal-500 rounded-full mr-2"></span>
+                                Projetos
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Criados no nível do proprietário (organização ou usuário) e podem ser vinculados ao repositório.</p>
+                            <div class="bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 rounded p-3">
+                                <p class="text-sm text-teal-800 dark:text-teal-200"><strong>Uso:</strong> Adequados para desenvolvimento entre repositórios e roadmaps complexos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Preserve Repository -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-gray-500 rounded-full mr-2"></span>
+                                Preservar Repositório
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Inclui o código no Programa de Arquivo do GitHub.</p>
+                            <div class="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded p-3">
+                                <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Finalidade:</strong> Preservação histórica do código para futuras gerações.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pull Requests -->
+                <section id="pull-requests" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-github-border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-github-accent rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.707 3.293a1 1 0 010 1.414L5.414 7H11a7 7 0 017 7v2a1 1 0 11-2 0v-2a5 5 0 00-5-5H5.414l2.293 2.293a1 1 0 11-1.414 1.414L2.586 7l3.707-3.707a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold">Pull Requests</h2>
+                    </div>
+
+                    <div class="space-y-6">
+                        <p class="text-gray-600 dark:text-github-muted">Ao fazer merge de pull requests, você pode permitir qualquer combinação de merge commits, squashing ou rebasing. Pelo menos uma opção deve estar habilitada.</p>
+
+                        <!-- Allow Merge Commits -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                                Permitir Merge Commits
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Adiciona todos os commits do branch head ao branch base com um merge commit.</p>
+                            <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded p-3">
+                                <p class="text-sm text-blue-800 dark:text-blue-200"><strong>Resultado:</strong> Preserva o histórico completo de commits do branch de feature.</p>
+                            </div>
+                        </div>
+
+                        <!-- Allow Squash Merging -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                                Permitir Squash Merging
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Combina todos os commits do branch head em um único commit no branch base.</p>
+                            <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded p-3">
+                                <p class="text-sm text-green-800 dark:text-green-200"><strong>Vantagem:</strong> Mantém um histórico mais limpo e linear.</p>
+                            </div>
+                        </div>
+
+                        <!-- Allow Rebase Merging -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
+                                Permitir Rebase Merging
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Adiciona todos os commits do branch head ao branch base individualmente.</p>
+                            <div class="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded p-3">
+                                <p class="text-sm text-purple-800 dark:text-purple-200"><strong>Efeito:</strong> Reescreve o histórico para parecer linear, sem merge commits.</p>
+                            </div>
+                        </div>
+
+                        <!-- Auto-merge -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
+                                Permitir Auto-merge
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Aguarda que os requisitos de merge sejam atendidos e então faz o merge automaticamente.</p>
+                            <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded p-3">
+                                <p class="text-sm text-yellow-800 dark:text-yellow-200"><strong>Requisitos:</strong> Todas as revisões e verificações de status devem passar.</p>
+                            </div>
+                        </div>
+
+                        <!-- Auto-delete head branches -->
+                        <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                                Deletar Automaticamente Head Branches
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Após o merge dos pull requests, os head branches podem ser deletados automaticamente.</p>
+                            <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded p-3">
+                                <p class="text-sm text-red-800 dark:text-red-200"><strong>Nota:</strong> Branches deletados ainda podem ser restaurados.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Arquivos -->
+                <section id="arquivos" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-github-border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-github-blue rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm12 6l-4-4v3H8v2h4v3l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold">Arquivos</h2>
+                    </div>
+
+                    <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-3 flex items-center">
+                            <span class="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>
+                            Incluir Objetos Git LFS nos Arquivos
+                        </h3>
+                        <p class="text-gray-600 dark:text-github-muted mb-3">Ao criar arquivos de código-fonte, você pode escolher incluir arquivos armazenados usando Git LFS no arquivo.</p>
+                        <div class="bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded p-3">
+                            <p class="text-sm text-indigo-800 dark:text-indigo-200"><strong>Cobrança:</strong> O uso do Git LFS em arquivos é cobrado na mesma taxa que o uso com o cliente.</p>
+                        </div>
+                        <div class="mt-4 bg-gray-50 dark:bg-gray-900 rounded p-3">
+                            <p class="text-sm"><strong>Git LFS:</strong> Git Large File Storage é uma extensão que substitui arquivos grandes por ponteiros de texto, armazenando o conteúdo real em um servidor remoto.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pushes -->
+                <section id="pushes" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-github-border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-github-accent rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.293l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold">Pushes</h2>
+                    </div>
+
+                    <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
+                        <h3 class="text-lg font-semibold mb-3 flex items-center">
+                            <span class="w-2 h-2 bg-orange-500 rounded-full mr-2"></span>
+                            Limitar Branches e Tags em um Único Push
+                        </h3>
+                        <p class="text-gray-600 dark:text-github-muted mb-3">Pushes serão rejeitados se tentarem atualizar mais branches/tags do que o limite definido.</p>
+                        <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded p-3">
+                            <p class="text-sm text-orange-800 dark:text-orange-200"><strong>Finalidade:</strong> Previne pushes acidentais em massa que podem causar problemas no repositório.</p>
+                        </div>
+                        <div class="mt-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded p-3">
+                            <p class="text-sm text-blue-800 dark:text-blue-200"><strong>Status:</strong> Funcionalidade em preview - feedback dos usuários é bem-vindo.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Zona de Perigo -->
+                <section id="zona-perigo" class="bg-white dark:bg-gray-800 rounded-lg border border-red-200 dark:border-red-800 p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-red-600 dark:text-red-400">Zona de Perigo</h2>
+                    </div>
+
+                    <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 mb-6">
+                        <p class="text-red-800 dark:text-red-200"><strong>⚠️ Atenção:</strong> As ações nesta seção são irreversíveis ou podem ter consequências significativas. Proceda com extrema cautela.</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Change Visibility -->
+                        <div class="border border-red-200 dark:border-red-800 rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center text-red-600 dark:text-red-400">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                                Alterar Visibilidade do Repositório
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Muda entre público, privado ou interno (para organizações).</p>
+                            <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded p-3">
+                                <p class="text-sm text-yellow-800 dark:text-yellow-200"><strong>Limitação:</strong> Por segurança, não é possível alterar a visibilidade de um fork.</p>
+                            </div>
+                        </div>
+
+                        <!-- Disable Branch Protection -->
+                        <div class="border border-red-200 dark:border-red-800 rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center text-red-600 dark:text-red-400">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                                Desabilitar Regras de Proteção de Branch
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Desabilita a aplicação de regras de proteção de branch e APIs relacionadas.</p>
+                            <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded p-3">
+                                <p class="text-sm text-red-800 dark:text-red-200"><strong>Risco:</strong> Remove proteções importantes que previnem alterações acidentais.</p>
+                            </div>
+                        </div>
+
+                        <!-- Transfer Ownership -->
+                        <div class="border border-red-200 dark:border-red-800 rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center text-red-600 dark:text-red-400">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                                Transferir Propriedade
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Transfere o repositório para outro usuário ou organização onde você tem permissão para criar repositórios.</p>
+                            <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded p-3">
+                                <p class="text-sm text-orange-800 dark:text-orange-200"><strong>Consequência:</strong> Você perderá controle administrativo sobre o repositório.</p>
+                            </div>
+                        </div>
+
+                        <!-- Leave Fork Network -->
+                        <div class="border border-red-200 dark:border-red-800 rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center text-red-600 dark:text-red-400">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                                Sair da Rede de Forks
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Desvincula o repositório da rede de forks e o torna independente.</p>
+                            <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded p-3">
+                                <p class="text-sm text-red-800 dark:text-red-200"><strong>Efeito:</strong> Perde a relação com o repositório original e outros forks.</p>
+                            </div>
+                        </div>
+
+                        <!-- Archive Repository -->
+                        <div class="border border-red-200 dark:border-red-800 rounded-lg p-4">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center text-red-600 dark:text-red-400">
+                                <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+                                Arquivar Repositório
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Marca o repositório como arquivado e somente leitura.</p>
+                            <div class="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded p-3">
+                                <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Estado:</strong> Código fica visível, mas não pode ser modificado. Pode ser desarquivado.</p>
+                            </div>
+                        </div>
+
+                        <!-- Delete Repository -->
+                        <div class="border border-red-500 dark:border-red-400 rounded-lg p-4 bg-red-50 dark:bg-red-900/20">
+                            <h3 class="text-lg font-semibold mb-3 flex items-center text-red-600 dark:text-red-400">
+                                <span class="w-2 h-2 bg-red-600 rounded-full mr-2"></span>
+                                Deletar Repositório
+                            </h3>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Uma vez deletado, não há como desfazer. Tenha absoluta certeza antes de proceder.</p>
+                            <div class="bg-red-100 dark:bg-red-900/40 border border-red-300 dark:border-red-700 rounded p-3">
+                                <p class="text-sm text-red-800 dark:text-red-200"><strong>🚨 IRREVERSÍVEL:</strong> Todo o código, histórico, issues, PRs e dados serão perdidos permanentemente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Conclusão -->
+                <section class="bg-gradient-to-r from-github-accent/10 to-github-blue/10 dark:from-github-accent/20 dark:to-github-blue/20 rounded-lg border border-github-accent/20 dark:border-github-accent/30 p-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-github-accent rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold">Conclusão</h2>
+                    </div>
+                    <div class="prose prose-gray dark:prose-invert max-w-none">
+                        <p class="text-lg leading-relaxed">Esta apostila cobriu todos os aspectos importantes das configurações do GitHub. Compreender essas configurações é fundamental para:</p>
+                        <ul class="list-disc list-inside mt-4 space-y-2">
+                            <li><strong>Gestão eficiente:</strong> Organizar e controlar seu repositório adequadamente</li>
+                            <li><strong>Colaboração:</strong> Facilitar o trabalho em equipe com as ferramentas certas</li>
+                            <li><strong>Segurança:</strong> Proteger seu código com configurações apropriadas</li>
+                            <li><strong>Automação:</strong> Otimizar workflows com merge automático e outras funcionalidades</li>
+                        </ul>
+                        <div class="bg-github-accent/10 dark:bg-github-accent/20 border border-github-accent/30 rounded-lg p-4 mt-6">
+                            <p class="text-github-accent dark:text-green-400 mb-0"><strong>💡 Lembre-se:</strong> Sempre teste configurações em repositórios de desenvolvimento antes de aplicá-las em produção, especialmente as da Zona de Perigo!</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Highlight current section in navigation
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -80% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('bg-github-accent', 'text-white');
+                        link.classList.add('hover:bg-gray-100', 'dark:hover:bg-gray-700');
+                    });
+                    const activeLink = document.querySelector(`a[href="#${id}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('bg-github-accent', 'text-white');
+                        activeLink.classList.remove('hover:bg-gray-100', 'dark:hover:bg-gray-700');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section[id]').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
