@@ -27,6 +27,63 @@
         .github-gradient {
             background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
         }
+        
+        .tooltip-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            z-index: 1000;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1f2937;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            line-height: 1.4;
+            max-width: 300px;
+            width: max-content;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: opacity 0.3s, visibility 0.3s;
+            border: 1px solid #374151;
+        }
+        
+        .tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1f2937 transparent transparent transparent;
+        }
+        
+        .tooltip-container:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .term-highlight {
+            background: linear-gradient(120deg, transparent 0%, #238636 0%, #238636 100%, transparent 100%);
+            background-size: 100% 2px;
+            background-repeat: no-repeat;
+            background-position: 0 100%;
+            padding-bottom: 1px;
+            cursor: help;
+            border-bottom: 1px dotted #238636;
+        }
+        
+        .dark .term-highlight {
+            border-bottom-color: #34d399;
+        }
     </style>
 </head>
 <body class="bg-gray-50 dark:bg-github-bg text-gray-900 dark:text-github-text transition-colors duration-300">
@@ -127,11 +184,19 @@
                         <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
                             <h3 class="text-lg font-semibold mb-3 flex items-center">
                                 <span class="w-2 h-2 bg-github-blue rounded-full mr-2"></span>
-                                Repositório Template
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">Template Repository</span>
+                                    <span class="tooltip">Repositório modelo que serve como base para criar novos projetos com estrutura predefinida</span>
+                                </span>
+                                (Repositório Modelo)
                             </h3>
                             <p class="text-gray-600 dark:text-github-muted mb-3">Permite que outros usuários criem novos repositórios usando a mesma estrutura de diretórios e arquivos.</p>
                             <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded p-3">
-                                <p class="text-sm text-blue-800 dark:text-blue-200"><strong>Uso:</strong> Ideal para criar modelos reutilizáveis de projetos, como boilerplates ou estruturas padrão.</p>
+                                <p class="text-sm text-blue-800 dark:text-blue-200"><strong>Uso:</strong> Ideal para criar modelos reutilizáveis de projetos, como 
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">boilerplates</span>
+                                    <span class="tooltip">Código padrão reutilizável que serve como ponto de partida para projetos</span>
+                                </span> ou estruturas padrão.</p>
                             </div>
                         </div>
 
@@ -139,11 +204,24 @@
                         <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
                             <h3 class="text-lg font-semibold mb-3 flex items-center">
                                 <span class="w-2 h-2 bg-github-orange rounded-full mr-2"></span>
-                                Exigir Assinatura dos Colaboradores
+                                Exigir 
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">Sign-off</span>
+                                    <span class="tooltip">Assinatura digital que confirma autoria e concordância com os termos do projeto</span>
+                                </span>
+                                (Assinatura) dos Colaboradores
                             </h3>
-                            <p class="text-gray-600 dark:text-github-muted mb-3">Requer que os colaboradores assinem seus commits feitos pela interface web do GitHub.</p>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Requer que os colaboradores assinem seus 
+                            <span class="tooltip-container">
+                                <span class="term-highlight">commits</span>
+                                <span class="tooltip">Unidade de mudança no código que registra alterações no repositório</span>
+                            </span> feitos pela interface web do GitHub.</p>
                             <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded p-3">
-                                <p class="text-sm text-orange-800 dark:text-orange-200"><strong>DCO:</strong> A assinatura afirma que o commit está em conformidade com o Developer Certificate of Origin.</p>
+                                <p class="text-sm text-orange-800 dark:text-orange-200"><strong>
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">DCO</span>
+                                    <span class="tooltip">Developer Certificate of Origin - certificado que garante que o contribuidor tem direito de submeter o código</span>
+                                </span>:</strong> A assinatura afirma que o commit está em conformidade com o Developer Certificate of Origin (Certificado de Origem do Desenvolvedor).</p>
                             </div>
                         </div>
 
@@ -202,11 +280,23 @@
                         <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
                             <h3 class="text-lg font-semibold mb-3 flex items-center">
                                 <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
-                                Issues
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">Issues</span>
+                                    <span class="tooltip">Sistema de tickets para rastrear bugs, features e tarefas do projeto</span>
+                                </span>
+                                (Problemas/Tarefas)
                             </h3>
                             <p class="text-gray-600 dark:text-github-muted mb-3">Integra rastreamento leve de tarefas no repositório.</p>
                             <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded p-3">
-                                <p class="text-sm text-red-800 dark:text-red-200"><strong>Recursos:</strong> Labels, milestones e referências em commits.</p>
+                                <p class="text-sm text-red-800 dark:text-red-200"><strong>Recursos:</strong> 
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">Labels</span>
+                                    <span class="tooltip">Etiquetas para categorizar e organizar issues</span>
+                                </span> (etiquetas), 
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">milestones</span>
+                                    <span class="tooltip">Marcos do projeto para agrupar issues por versão ou objetivo</span>
+                                </span> (marcos) e referências em commits.</p>
                             </div>
                         </div>
 
@@ -268,7 +358,13 @@
                                 <path fill-rule="evenodd" d="M7.707 3.293a1 1 0 010 1.414L5.414 7H11a7 7 0 017 7v2a1 1 0 11-2 0v-2a5 5 0 00-5-5H5.414l2.293 2.293a1 1 0 11-1.414 1.414L2.586 7l3.707-3.707a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                             </svg>
                         </div>
-                        <h2 class="text-2xl font-bold">Pull Requests</h2>
+                        <h2 class="text-2xl font-bold">
+                            <span class="tooltip-container">
+                                <span class="term-highlight">Pull Requests</span>
+                                <span class="tooltip">Solicitações de incorporação de mudanças - mecanismo para propor alterações no código</span>
+                            </span>
+                            (Solicitações de Incorporação)
+                        </h2>
                     </div>
 
                     <div class="space-y-6">
@@ -278,11 +374,28 @@
                         <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
                             <h3 class="text-lg font-semibold mb-3 flex items-center">
                                 <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-                                Permitir Merge Commits
+                                Permitir 
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">Merge Commits</span>
+                                    <span class="tooltip">Commits de mesclagem que unem alterações de diferentes branches preservando o histórico</span>
+                                </span>
+                                (Commits de Mesclagem)
                             </h3>
-                            <p class="text-gray-600 dark:text-github-muted mb-3">Adiciona todos os commits do branch head ao branch base com um merge commit.</p>
+                            <p class="text-gray-600 dark:text-github-muted mb-3">Adiciona todos os commits do 
+                            <span class="tooltip-container">
+                                <span class="term-highlight">branch head</span>
+                                <span class="tooltip">Branch de origem que contém as mudanças a serem incorporadas</span>
+                            </span> ao 
+                            <span class="tooltip-container">
+                                <span class="term-highlight">branch base</span>
+                                <span class="tooltip">Branch de destino que receberá as mudanças</span>
+                            </span> com um merge commit.</p>
                             <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded p-3">
-                                <p class="text-sm text-blue-800 dark:text-blue-200"><strong>Resultado:</strong> Preserva o histórico completo de commits do branch de feature.</p>
+                                <p class="text-sm text-blue-800 dark:text-blue-200"><strong>Resultado:</strong> Preserva o histórico completo de commits do branch de 
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">feature</span>
+                                    <span class="tooltip">Branch criado para desenvolver uma funcionalidade específica</span>
+                                </span>.</p>
                             </div>
                         </div>
 
@@ -290,7 +403,12 @@
                         <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
                             <h3 class="text-lg font-semibold mb-3 flex items-center">
                                 <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
-                                Permitir Squash Merging
+                                Permitir 
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">Squash Merging</span>
+                                    <span class="tooltip">Técnica que combina múltiplos commits em um único commit limpo</span>
+                                </span>
+                                (Mesclagem Comprimida)
                             </h3>
                             <p class="text-gray-600 dark:text-github-muted mb-3">Combina todos os commits do branch head em um único commit no branch base.</p>
                             <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded p-3">
@@ -302,7 +420,12 @@
                         <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
                             <h3 class="text-lg font-semibold mb-3 flex items-center">
                                 <span class="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
-                                Permitir Rebase Merging
+                                Permitir 
+                                <span class="tooltip-container">
+                                    <span class="term-highlight">Rebase Merging</span>
+                                    <span class="tooltip">Técnica que reaplica commits um por um criando um histórico linear sem merge commits</span>
+                                </span>
+                                (Mesclagem com Rebase)
                             </h3>
                             <p class="text-gray-600 dark:text-github-muted mb-3">Adiciona todos os commits do branch head ao branch base individualmente.</p>
                             <div class="bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded p-3">
@@ -350,14 +473,23 @@
                     <div class="border border-gray-200 dark:border-github-border rounded-lg p-4">
                         <h3 class="text-lg font-semibold mb-3 flex items-center">
                             <span class="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>
-                            Incluir Objetos Git LFS nos Arquivos
+                            Incluir Objetos 
+                            <span class="tooltip-container">
+                                <span class="term-highlight">Git LFS</span>
+                                <span class="tooltip">Git Large File Storage - sistema para versionar arquivos grandes sem sobrecarregar o repositório</span>
+                            </span>
+                            nos Arquivos
                         </h3>
                         <p class="text-gray-600 dark:text-github-muted mb-3">Ao criar arquivos de código-fonte, você pode escolher incluir arquivos armazenados usando Git LFS no arquivo.</p>
                         <div class="bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded p-3">
                             <p class="text-sm text-indigo-800 dark:text-indigo-200"><strong>Cobrança:</strong> O uso do Git LFS em arquivos é cobrado na mesma taxa que o uso com o cliente.</p>
                         </div>
                         <div class="mt-4 bg-gray-50 dark:bg-gray-900 rounded p-3">
-                            <p class="text-sm"><strong>Git LFS:</strong> Git Large File Storage é uma extensão que substitui arquivos grandes por ponteiros de texto, armazenando o conteúdo real em um servidor remoto.</p>
+                            <p class="text-sm"><strong>
+                            <span class="tooltip-container">
+                                <span class="term-highlight">Git LFS</span>
+                                <span class="tooltip">Git Large File Storage - permite versionar arquivos grandes (imagens, vídeos, etc.) sem impactar o desempenho do repositório</span>
+                            </span>:</strong> Git Large File Storage (Armazenamento de Arquivos Grandes) é uma extensão que substitui arquivos grandes por ponteiros de texto, armazenando o conteúdo real em um servidor remoto.</p>
                         </div>
                     </div>
                 </section>
